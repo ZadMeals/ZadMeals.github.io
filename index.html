@@ -96,6 +96,8 @@ html[lang=en] .hero h1{font-family:"Cormorant Garamond",serif;font-weight:600}
 .total ul{list-style:none;padding:0;margin:14px 0;font-size:14px;opacity:.9;text-align:start}
 .total li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff1f;padding:4px 0}
 .total .btn{background:var(--onOlive);color:#3b431f;border-color:var(--onOlive);width:100%}
+.calcT{font:600 26px "Cormorant Garamond",Amiri,serif;color:var(--olive);margin:40px 0 16px;text-align:center}
+html[lang=ar] .calcT{font-family:Amiri,serif}
 .note{font-size:13px;color:var(--soft);margin-top:12px}.total .note{color:#f5efdd;opacity:.75}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px}
 .ph{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -170,17 +172,17 @@ footer .word{font-size:24px;margin:6px 0 2px}
 
 <section class="band alt" id="build"><div class="wrap">
 <div class="head"><h2>Build Your Box</h2><span class="ar">صمّم بوكسك بنفسك</span><span class="orn"></span><p data-t="buildP"></p></div>
-<div class="builder">
-<div><div class="pick" id="pick"></div><div class="sizes" id="sizes"></div></div>
-<aside class="total"><div data-t="perBox"></div><div class="big"><span id="sum">0</span> <span style="font-size:.4em" data-t="egp"></span></div>
-<ul id="lines"></ul>
-<a class="btn" id="buildWa" href="#" target="_blank" rel="noopener" data-t="orderThis"></a>
-<div class="note" data-t="formula"></div></aside>
-</div></div></section>
+<div id="calc-box"></div>
+</div></section>
 
 <section class="band" id="finger"><div class="wrap">
 <div class="head"><h2>Finger Food &amp; Kids</h2><span class="ar">فينجر فود ومنيو الأطفال</span><span class="orn"></span><p data-t="fingerP"></p></div>
 <div class="list" id="fingerList"></div>
+<h3 class="calcT" data-t="fingerCalc"></h3>
+<div id="calc-finger"></div>
+<div class="list" id="kidsList" style="margin-top:48px"></div>
+<h3 class="calcT" data-t="kidsCalc"></h3>
+<div id="calc-kids"></div>
 </div></section>
 
 <section class="band alt" id="desserts"><div class="wrap">
@@ -256,14 +258,13 @@ fOcc:['المناسبة','Occasion'],fDate:['تاريخ المناسبة','Event
 send:['ابعت الطلب على واتساب','Send request on WhatsApp'],phone:['واتساب وتليفون:','WhatsApp & phone:'],city:['القاهرة، مصر','Cairo, Egypt'],
 foot:['Walid Abdel Fattah Food Services · جميع الأسعار بالجنيه المصري','Walid Abdel Fattah Food Services · All prices in EGP'],
 notSure:['لسه مش محدد','Not sure yet'],custom:['بوكس مخصص','Custom box'],perBoxS:['للبوكس','per box'],
-popular:['الأكثر طلباً','Most popular'],less:['أقل','Less'],more:['أكتر','More']};
+popular:['الأكثر طلباً','Most popular'],perKid:['سعر بوكس الطفل الواحد','Price per kids box'],perOrder:['إجمالي الطلب','Order total'],serv:['سرفير ٢٠ قطعة','20-pc serving'],kgBox:['بوكس محشي (كيلو)','Mahshy box (kg)'],fingerCalc:['احسب طلب الفينجر فود','Finger food calculator'],kidsCalc:['احسب بوكس الأطفال','Kids box calculator'],formulaF:['الإجمالي = الأصناف + ١٥ ج لكل سرفير ٢٠ قطعة + ١٠ ج لكل بوكس محشي (كيلو) + ٢٥ ج تجهيز وتغليف','Total = items + 15 EGP per 20-pc serving + 10 EGP per mahshy box (kg) + 25 EGP preparation & packing'],less:['أقل','Less'],more:['أكتر','More']};
 const t=k=>T[k][L];
 const G={g:['جاتوه','Gateau'],s:['سوفت درينك','Soft drink'],p:['ميني بيتزا','Mini pizza'],b:['باتون ساليه','Bâton salé'],pp1:['١ بيتي بان من اختيارك','1 petit pain of your choice'],pp2:['٢ بيتي بان من اختيارك','2 petit pain of your choice'],pp3:['٣ بيتي بان من اختيارك','3 petit pain of your choice']};
 const boxes=[['Mini Box',60,'g s'],['Light Box',65,'g p b'],['Party Box',75,'g p s'],['Basic Box',75,'pp1 g'],['Classic Box',95,'pp1 g s',1],['Special Box',120,'pp2 g s'],['Deluxe Box',135,'pp3 s b'],['Premium Box',150,'pp3 g s b']];
-const items=[[['كرواسون كبير','Large croissant'],['شيدر وتركي','Cheddar & turkey'],50],[['كرواسون وسط','Medium croissant'],['شيدر وتركي','Cheddar & turkey'],35],[['ميني كرواسون سادة','Mini croissant, plain'],0,10],[['ميني كرواسون جبنة','Mini croissant, cheese'],0,12],[['ميني بيتزا','Mini pizza'],0,10],[['بانيه','Chicken paneh'],['ساندوتش','Sandwich'],20],[['ستريبس','Chicken strips'],['ساندوتش','Sandwich'],25],[['شاورما سوري','Syrian shawarma'],['ساندوتش','Sandwich'],35],[['كفتة','Kofta'],['ساندوتش','Sandwich'],30],[['جاتوه','Gateau'],['حلويات','Dessert'],30],[['كب كيك عادي','Classic cupcake'],['حلويات','Dessert'],30],[['كب كيك كستمايز','Customized cupcake'],['حلويات','Dessert'],45],[['سوفت درينك','Soft drink'],['مشروبات','Drink'],15],[['عصير أطفال','Kids juice'],['مشروبات','Drink'],15],[['مياه','Water'],['مشروبات','Drink'],10]];
+const items=[[['كرواسون كبير','Large croissant'],['شيدر وتركي','Cheddar & turkey'],50],[['كرواسون وسط','Medium croissant'],['شيدر وتركي','Cheddar & turkey'],35],[['ميني كرواسون سادة','Mini croissant, plain'],0,10],[['ميني كرواسون جبنة','Mini croissant, cheese'],0,12],[['ميني بيتزا','Mini pizza'],0,10],[['بانيه','Chicken paneh'],['ساندوتش','Sandwich'],20],[['ستريبس','Chicken strips'],['ساندوتش','Sandwich'],25],[['شاورما سوري','Syrian shawarma'],['ساندوتش','Sandwich'],35],[['كفتة','Kofta'],['ساندوتش','Sandwich'],30],[['تشيكن برجر كبير','Large chicken burger'],['ساندوتش','Sandwich'],45],[['بيف برجر كبير','Large beef burger'],['ساندوتش','Sandwich'],80],[['٣ قطع تشيكن ستريبس','3 pcs chicken strips'],['وجبة','Meal'],75],[['٤ قطع ناجتس','4 pcs nuggets'],['وجبة','Meal'],70],[['فرايز','Fries'],['إضافات','Side'],15],[['باتون ساليه','Bâton salé'],['مخبوزات','Bakery'],5],[['ميني باتيه','Mini pâté'],['مخبوزات','Bakery'],10],[['جاتوه','Gateau'],['حلويات','Dessert'],30],[['كب كيك عادي','Classic cupcake'],['حلويات','Dessert'],30],[['كب كيك كستمايز','Customized cupcake'],['حلويات','Dessert'],45],[['سوفت درينك','Soft drink'],['مشروبات','Drink'],15],[['عصير أطفال','Kids juice'],['مشروبات','Drink'],15],[['مياه','Water'],['مشروبات','Drink'],10]];
 const sizes=[[['بوكس صغير','Small box'],10],[['بوكس وسط','Medium box'],15],[['بوكس كبير','Large box'],20]];
-const q=items.map(()=>0);
-const finger=[['Petit Pain','بيتي بان',['٢٠ قطعة','20 pcs'],[[['بانيه','Paneh'],550],[['ستريبس','Chicken strips'],550],[['ناجتس','Chicken nuggets'],550],[['هوت دوج','Hot dog'],650],[['كفتة','Kofta'],750],[['تشيكن برجر','Chicken burger'],750],[['بيف برجر','Beef burger'],850]]],['Mahshy','محشي',['بالكيلو','per kilo'],[[['ورق عنب','Vine leaves'],275],[['كرنب','Cabbage'],275],[['محشي مشكّل','Mixed mahshy'],275]]],['Kibbeh','كبيبة',['٢٠ قطعة','20 pcs'],[[['كبيبة','Kibbeh'],750]]],['Kids Menu','منيو الأطفال',['مع بطاطس وعصير جهينة ميكس','with fries & Juhayna Mix juice'],[[['تشيكن برجر','Chicken burger'],110],[['تشيكن ناجتس','Chicken nuggets'],125],[['تشيكن ستريبس','Chicken strips'],130],[['بيف تشيز برجر','Beef cheeseburger'],135]]]];
+const finger=[['Petit Pain','بيتي بان',['٢٠ قطعة','20 pcs'],[[['بانيه','Paneh'],550],[['ستريبس','Chicken strips'],550],[['ناجتس','Chicken nuggets'],550],[['هوت دوج','Hot dog'],650],[['كفتة','Kofta'],750],[['تشيكن برجر','Chicken burger'],750],[['بيف برجر','Beef burger'],850]]],['Mahshy','محشي',['بالكيلو','per kilo'],[[['ورق عنب','Vine leaves'],300],[['كرنب','Cabbage'],275],[['محشي مشكّل','Mixed mahshy'],275]]],['Kibbeh','كبيبة',['٢٠ قطعة','20 pcs'],[[['كبيبة','Kibbeh'],750]]],['Kids Menu','منيو الأطفال',['مع بطاطس وعصير جهينة ميكس','with fries & Juhayna Mix juice'],[[['تشيكن برجر','Chicken burger'],110],[['تشيكن ناجتس','Chicken nuggets'],125],[['تشيكن ستريبس','Chicken strips'],130],[['بيف تشيز برجر','Beef cheeseburger'],135]]]];
 const des=[['d_cupcakes','Cupcakes','كب كيك',180,320],['d_custom','Customized Cupcakes','كب كيك كستمايز',240,440],['d_pops','Cake Pops','كيك بوبس',140,240],['d_cookies','Cookies','كوكيز',190,340],['d_donuts','Mini Donuts','ميني دونتس',155,265]];
 const so=[['g1','Fudge','فادج',''],['g2','Red Velvet','ريد فيلفيت',''],['g3','Cheesecake','تشيز كيك','Caramel · Raspberry · Blueberry'],['g4','Profiterole','بروفيترول','Nutella · Lotus'],['g5','Fruit Tart','تارت فواكه',''],['g6','Caramelized Walnut Tart','تارت عين الجمل بالكراميل','']];
 const opts=[['I · Choose your flavour','اختر نكهتك',[['شوكولاتة','Chocolate'],['فانيليا','Vanilla'],['ريد فيلفيت','Red velvet'],['لوتس','Lotus'],['فستق','Pistachio'],['فراولة','Strawberry']]],['II · Choose your filling','اختر الحشوة',[['شوكولاتة','Chocolate'],['نوتيلا','Nutella'],['لوتس','Lotus'],['كراميل','Caramel'],['فستق','Pistachio'],['توت','Berries']]],['III · Choose your decoration','اختر الديكور',[['مينيمال','Minimal'],['زهور','Floral'],['مودرن','Modern'],['لمسات ذهبية','Gold touch'],['ثيمات خاصة','Themed']]]];
@@ -273,21 +274,30 @@ const sav=[['١ كيلو ميني بيتزا خضار','1 kg vegetable mini pizz
 const pk=[['c1','30%','Celebration','باقة الاحتفال','8 – 10',960,[['تورتة دور واحد كستمايز','1-tier customized cake'],['٦ كب كيك كستمايز','6 customized cupcakes'],['٦ كيك بوبس','6 cake pops']]],['c2','30%','Grand Celebration','الاحتفال الكبير','15 – 20',2355,full],['c3','30%','Birthday Celebration','باقة عيد الميلاد','25 – 30',2980,full],['party','25%','Grand Party','الحفلة الكبرى','30 – 40',4100,[...full,...sav]],['party','92%','Mega Party','الحفلة الميجا','40 – 50',4500,[...full,...sav]]];
 const adv=[[['لحد ٥٠ بوكس','Up to 50 boxes'],['٥ أيام','5 days']],[['لحد ١٠٠ بوكس','Up to 100 boxes'],['١٠ أيام','10 days']],[['أكتر من ١٠٠ بوكس','Over 100 boxes'],['١٥ يوم','15 days']],[['أكتر من ٥٠٠ بوكس','Over 500 boxes'],['٣ أسابيع','3 weeks']]];
 const occs=[['فرح / خطوبة / كتب كتاب','Wedding / engagement'],['شركة / فعالية','Company / event'],['عيد ميلاد','Birthday'],['مدرسة / حضانة','School / nursery'],['مناسبة تانية','Other occasion']];
+const CARD=[['كارت كستمايز باسم العروسين',"Customized card with the couple's names"],['إضافات','Extra'],3];
+const fingerItems=finger.slice(0,3).flatMap(g=>g[3].map(r=>[r[0],[g[1]+' · '+g[2][0],g[0]+' · '+g[2][1]],r[1],g[0]==='Mahshy'?10:15]));
+const kidsItems=finger[3][3].map(r=>[r[0],['وجبة أطفال','Kids meal'],r[1]]);
+const C={box:{items:[...items,CARD],sizes:1,per:'perBox',wa:['بوكس مخصص','a custom box'],f:'formula',btn:'orderThis'},
+finger:{items:[...fingerItems,CARD],sizes:0,per:'perOrder',wa:['فينجر فود','finger food'],f:'formulaF',btn:'wa'},
+kids:{items:[...kidsItems,CARD],sizes:1,per:'perKid',wa:['بوكس أطفال','a kids box'],f:'formula',btn:'orderThis'}};
+for(const k in C){C[k].q=C[k].items.map(()=>0);C[k].sz=0}
 const row=(n,p,s)=>`<div class="row"><span class="n">${n}${s?`<small>${s}</small>`:''}</span><i></i><b>${p}</b></div>`;
-const calc=()=>{const sz=sizes[+(document.querySelector('[name=sz]:checked')||{value:0}).value];let tt=0,ls=[];items.forEach((it,i)=>{if(q[i]){tt+=it[2]*q[i];ls.push([`${q[i]} × ${it[0][L]}`,it[2]*q[i]])}});
-const any=ls.length,total=any?tt+sz[1]+25:0;$('#sum').textContent=total;
-$('#lines').innerHTML=any?[...ls,[sz[0][L],sz[1]],[t('prep'),25]].map(l=>`<li><span>${l[0]}</span><span>${l[1]} ${t('egp')}</span></li>`).join(''):`<li><span>${t('emptyBox')}</span></li>`;
-const msg=L?(any?`Hello Zad Meals, I'd like a custom box:\n${ls.map(l=>'- '+l[0]).join('\n')}\n- ${sz[0][1]}\nEstimated price: ${total} EGP per box\nQuantity: `:'Hello Zad Meals, I would like to build a custom box'):(any?`أهلاً Zad Meals، عايز أطلب بوكس مخصص:\n${ls.map(l=>'- '+l[0]).join('\n')}\n- ${sz[0][0]}\nالسعر المتوقع: ${total} ج للبوكس\nالعدد: `:'أهلاً Zad Meals، عايز أصمم بوكس مخصص');
-$('#buildWa').href=WA+encodeURIComponent(msg)};
+const calcHTML=k=>{const c=C[k];return `<div class="builder"><div><div class="pick">${c.items.map((it,i)=>`<div class="item${c.q[i]?' on':''}" id="${k}-it${i}"><div>${it[0][L]}<small>${it[1]?it[1][L]+' · ':''}${it[2]} ${t('egp')}</small></div><div class="qty"><button type="button" data-c="${k}" data-i="${i}" data-d="-1" aria-label="${t('less')}">−</button><output id="${k}-q${i}">${c.q[i]}</output><button type="button" data-c="${k}" data-i="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')}</div>${c.sizes?`<div class="sizes">${sizes.map((z,i)=>`<label><input type="radio" name="sz-${k}" data-c="${k}" value="${i}" ${i===c.sz?'checked':''}>${z[0][L]}<small>${z[1]} ${t('egp')}</small></label>`).join('')}</div>`:''}</div><aside class="total"><div>${t(c.per)}</div><div class="big"><span id="${k}-sum">0</span> <span style="font-size:.4em">${t('egp')}</span></div><ul id="${k}-lines"></ul><a class="btn" id="${k}-wa" href="#" target="_blank" rel="noopener">${t(c.btn)}</a><div class="note">${t(c.f)}</div></aside></div>`};
+const calc=k=>{const c=C[k];let tt=0,n15=0,n10=0;const ls=[];c.items.forEach((it,i)=>{const n=c.q[i];if(!n)return;tt+=it[2]*n;ls.push([`${n} × ${it[0][L]}`,it[2]*n]);if(it[3]===15)n15+=n;if(it[3]===10)n10+=n});
+const any=ls.length,ex=[];if(any){if(c.sizes)ex.push([sizes[c.sz][0][L],sizes[c.sz][1]]);if(n15)ex.push([`${n15} × ${t('serv')}`,n15*15]);if(n10)ex.push([`${n10} × ${t('kgBox')}`,n10*10]);ex.push([t('prep'),25])}
+const total=any?tt+ex.reduce((a,e)=>a+e[1],0):0;$('#'+k+'-sum').textContent=total;
+$('#'+k+'-lines').innerHTML=any?[...ls,...ex].map(l=>`<li><span>${l[0]}</span><span>${l[1]} ${t('egp')}</span></li>`).join(''):`<li><span>${t('emptyBox')}</span></li>`;
+const list=[...ls.map(l=>'- '+l[0]),...(c.sizes?['- '+sizes[c.sz][0][L]]:[])].join('\n'),nm=c.wa[L];
+const msg=L?(any?`Hello Zad Meals, I'd like ${nm}:\n${list}\nEstimated price: ${total} EGP${c.sizes?' per box\nQuantity: ':''}`:`Hello Zad Meals, I would like to order ${nm}`):(any?`أهلاً Zad Meals، عايز أطلب ${nm}:\n${list}\nالسعر المتوقع: ${total} ج${c.sizes?' للبوكس\nالعدد: ':''}`:`أهلاً Zad Meals، عايز أطلب ${nm}`);
+$('#'+k+'-wa').href=WA+encodeURIComponent(msg)};
 const render=()=>{
 const h=document.documentElement;h.lang=L?'en':'ar';h.dir=L?'ltr':'rtl';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('#lang').textContent=L?'ع':'EN';$('#count').placeholder=L?'e.g. 150':'مثلاً 150';
 $('#boxList').innerHTML=boxes.map(b=>`<div class="card">${b[3]?`<span class="tag">${t('popular')}</span>`:''}<h3>${b[0].toUpperCase()}</h3><ul>${b[2].split(' ').map(k=>`<li>${G[k][L]}</li>`).join('')}</ul><div class="price"><b>${b[1]}</b><span>${t('egp')} / ${t('perBoxS')}</span></div></div>`).join('');
-$('#pick').innerHTML=items.map((it,i)=>`<div class="item${q[i]?' on':''}" id="it${i}"><div>${it[0][L]}<small>${it[1]?it[1][L]+' · ':''}${it[2]} ${t('egp')}</small></div><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="${t('less')}">−</button><output id="q${i}">${q[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('');
-const cur=(document.querySelector('[name=sz]:checked')||{value:'0'}).value;
-$('#sizes').innerHTML=sizes.map((s,i)=>`<label><input type="radio" name="sz" value="${i}" ${String(i)===cur?'checked':''}>${s[0][L]}<small>${s[1]} ${t('egp')}</small></label>`).join('');
-$('#fingerList').innerHTML=finger.map(g=>`<div><h3><span>${g[0]} <span class="ar">${g[1]}</span></span><small>${g[2][L]}</small></h3>${g[3].map(r=>row(r[0][L],r[1])).join('')}</div>`).join('');
+for(const k in C)$('#calc-'+k).innerHTML=calcHTML(k);
+const fl=g=>`<div><h3><span>${g[0]} <span class="ar">${g[1]}</span></span><small>${g[2][L]}</small></h3>${g[3].map(r=>row(r[0][L],r[1])).join('')}</div>`;
+$('#fingerList').innerHTML=finger.slice(0,3).map(fl).join('');$('#kidsList').innerHTML=fl(finger[3]);
 $('#dessertList').innerHTML=des.map(d=>`<div class="ph"><img src="img/${d[0]}.jpg" alt="${d[1]}"><div><b>${d[1]}</b><span class="ar">${d[2]}</span><small>${t('box6')} <span>${d[3]} ${t('egp')}</span></small><small>${t('box12')} <span>${d[4]} ${t('egp')}</span></small></div></div>`).join('');
 $('#soireeList').innerHTML=so.map(d=>`<div class="ph"><img src="img/${d[0]}.jpg" alt="${d[1]}"><div><b>${d[1]}</b><span class="ar">${d[2]}</span><small>${d[3]||'&nbsp;'}</small></div></div>`).join('');
 $('#cakeOpts').innerHTML=opts.map(o=>`<p class="step">${o[0]} <span class="ar" style="color:var(--gold);font-size:18px;font-weight:400">· ${o[1]}</span></p><div class="chips">${o[2].map(c=>`<span>${c[L]}</span>`).join('')}</div>`).join('');
@@ -298,9 +308,9 @@ $('#pay').innerHTML=row(L?'Deposit to confirm':'عربون لتأكيد الطل
 const ov=$('#occ').selectedIndex,wv=$('#what').selectedIndex;
 $('#occ').innerHTML=occs.map(o=>`<option>${o[L]}</option>`).join('');$('#occ').selectedIndex=Math.max(0,ov);
 $('#what').innerHTML=[t('notSure'),...boxes.map(b=>`${b[0]} (${b[1]} ${t('egp')})`),t('custom'),'Finger Food','Dessert Boxes','Gâteaux Soirée','Customized Cake',...pk.map(p=>p[2])].map(o=>`<option>${o}</option>`).join('');$('#what').selectedIndex=Math.max(0,wv);
-calc();lead()};
-$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(9,q[i]+ +b.dataset.d));$('#q'+i).textContent=q[i];$('#it'+i).classList.toggle('on',q[i]>0);calc()});
-$('#sizes').addEventListener('change',calc);
+for(const k in C)calc(k);lead()};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const k=b.dataset.c,c=C[k],i=+b.dataset.i;c.q[i]=Math.max(0,Math.min(99,c.q[i]+ +b.dataset.d));$('#'+k+'-q'+i).textContent=c.q[i];$('#'+k+'-it'+i).classList.toggle('on',c.q[i]>0);calc(k)});
+document.addEventListener('change',e=>{const r=e.target;if(!r.matches('input[type=radio][data-c]'))return;C[r.dataset.c].sz=+r.value;calc(r.dataset.c)});
 $('#lang').addEventListener('click',()=>{L=1-L;try{localStorage.setItem('zadLang',L?'en':'ar')}catch(e){}render()});
 const need=n=>n>500?21:n>100?15:n>50?10:5;
 const d=$('#date'),c=$('#count');const td=new Date();td.setHours(0,0,0,0);d.min=new Date(td-td.getTimezoneOffset()*6e4).toISOString().slice(0,10);
