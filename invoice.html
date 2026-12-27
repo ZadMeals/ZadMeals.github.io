@@ -12,8 +12,13 @@
 </head>
 <body>
 <img src="img/icon-180.png" alt="">
-<p>جاري فتح الفاتورة…</p>
-<p><a id="go" href="https://docs.google.com/spreadsheets/d/1Ogj5qUV3Lvc1DmzK6BcmK3tQjZYmSVM1CHADziHTst8/export?format=pdf&amp;gid=102&amp;size=A4&amp;scale=4&amp;gridlines=false">لو مفتحتش، دوسي هنا</a></p>
-<script>if(!/[?&]stay/.test(location.search))setTimeout(function(){location.href=document.getElementById('go').href},600);</script>
+<div id="setup"><h2 style="margin:0 0 6px">فاتورة زاد</h2>
+<p style="max-width:300px;line-height:1.7;color:#6b6a55">عشان تبقى أيقونة على الموبايل: دوسي زرار المشاركة ⬆️ وبعدين <b>Add to Home Screen</b><br>(على أندرويد: ⋮ وبعدين Add to Home screen)</p>
+<p><a id="go" href="https://docs.google.com/spreadsheets/d/1Ogj5qUV3Lvc1DmzK6BcmK3tQjZYmSVM1CHADziHTst8/export?format=pdf&amp;gid=102&amp;size=A4&amp;scale=4&amp;gridlines=false" style="display:inline-block;background:#4f5a2a;color:#fff;padding:14px 26px;border-radius:14px;text-decoration:none">افتحي الفاتورة PDF</a></p></div>
+<script>
+var go=document.getElementById('go').href;
+if(/[?&]open=1/.test(location.search)){document.getElementById('setup').innerHTML='<p>جاري فتح الفاتورة…</p>';location.replace(go)}
+else{try{history.replaceState(null,'','invoice.html?open=1')}catch(e){}}
+</script>
 </body>
 </html>
