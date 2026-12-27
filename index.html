@@ -350,5 +350,41 @@ const a=document.createElement('a');a.href=WA+encodeURIComponent(msg);a.target='
 render();
 }
 </script>
+<style>#co{position:fixed;inset:0;background:rgba(30,30,20,.55);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}#co.on{display:flex}#co form{background:#fffdf8;border-radius:18px;max-width:440px;width:100%;padding:22px 22px 18px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}#co h3{margin:0 0 4px;color:#4f5a2a;font-size:20px}#co p{margin:0 0 6px;font-size:14px;color:#7a7566}#co label{display:block;font-size:14px;margin:12px 0 5px;color:#3e4721;font-weight:700}#co input,#co select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e3d6b8;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#2f2f25}#co input:focus,#co select:focus{outline:2px solid #a8844c;border-color:#a8844c}#co .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#co .two label{margin-top:12px}#co .chips{display:flex;flex-wrap:wrap;gap:8px}#co .chips label{margin:0;font-weight:600}#co .chips input{position:absolute;opacity:0;width:1px;height:1px}#co .chips span{display:inline-block;padding:9px 14px;border:1px solid #e3d6b8;border-radius:99px;background:#fff;cursor:pointer;font-size:14px}#co .chips input:checked+span{background:#4f5a2a;color:#fff;border-color:#4f5a2a}#co .acts{display:flex;gap:10px;margin-top:20px}#co button{flex:1;padding:13px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;font-size:15px}#co .go{background:#4f5a2a;color:#fff;flex:2}#co .no{background:#efe6d2;color:#3e4721}#co .err{color:#b4533a;font-size:13px;min-height:18px;margin:8px 0 0}</style>
+<div id="co" role="dialog" aria-modal="true"><form id="coF" novalidate></form></div>
+<script>
+(()=>{const ORDERS_URL='';const WAP='https://wa.me/201037001293?text=';
+const T={ar:{h:'بياناتك عشان نأكد الطلب',p:'اختار من الاختيارات، ومش هتكتب غير اسمك ورقمك والعنوان.',name:'الاسم',phone:'رقم الموبايل',area:'المنطقة',addr:'العنوان بالتفصيل',addrPh:'الشارع، رقم العمارة، الدور',date:'يوم التسليم',slot:'الوقت',pay:'هتدفع العربون إزاي',go:'ابعت الطلب على واتساب',no:'رجوع',areas:['مدينة نصر','مصر الجديدة','التجمع الخامس','الشروق','العبور','المعادي','الزمالك','المهندسين','الدقي','العجوزة','وسط البلد','الهرم','فيصل','٦ أكتوبر','الشيخ زايد','منطقة تانية'],slots:['الصبح (٩–١٢)','الضهر (١٢–٣)','العصر (٣–٦)','بالليل (٦–٩)'],pays:['إنستاباي','فودافون كاش','كاش عند الاستلام'],need:'كمّل الاسم والرقم والعنوان ويوم التسليم',badPhone:'اكتب رقم الموبايل صح (١١ رقم)',blk:'بيانات العميل',k:['الاسم','الموبايل','العنوان','التسليم','الدفع']},
+en:{h:'Your details to confirm the order',p:'Pick from the options; you only type your name, number and address.',name:'Name',phone:'Mobile number',area:'Area',addr:'Full address',addrPh:'Street, building, floor',date:'Delivery day',slot:'Time',pay:'How will you pay the deposit',go:'Send the order on WhatsApp',no:'Back',areas:['Nasr City','Heliopolis','New Cairo','El Shorouk','El Obour','Maadi','Zamalek','Mohandessin','Dokki','Agouza','Downtown','Haram','Faisal','6th of October','Sheikh Zayed','Other area'],slots:['Morning (9–12)','Noon (12–3)','Afternoon (3–6)','Evening (6–9)'],pays:['InstaPay','Vodafone Cash','Cash on delivery'],need:'Please fill in your name, number, address and delivery day',badPhone:'Please enter a valid 11-digit mobile number',blk:'Customer details',k:['Name','Mobile','Address','Delivery','Payment']}};
+const box=document.getElementById('co'),f=document.getElementById('coF');let pending='';
+const lg=()=>document.documentElement.lang==='en'?'en':'ar';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chips=(n,arr,sel)=>`<div class="chips">${arr.map((v,i)=>`<label><input type="radio" name="${n}" value="${esc(v)}" ${i===sel?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>`;
+function open(){const t=T[lg()];let sv={};try{sv=JSON.parse(localStorage.getItem('zadCust')||'{}')}catch(e){}
+const td=new Date();td.setDate(td.getDate()+1);const min=new Date(td-td.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ai=Math.max(0,t.areas.indexOf(sv.area));
+f.innerHTML=`<h3>${t.h}</h3><p>${t.p}</p><div class="two"><div><label for="coN">${t.name}</label><input id="coN" autocomplete="name" value="${esc(sv.name)}"></div><div><label for="coP">${t.phone}</label><input id="coP" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(sv.phone)}"></div></div>
+<label for="coA">${t.area}</label><select id="coA">${t.areas.map((a,i)=>`<option ${i===ai?'selected':''}>${esc(a)}</option>`).join('')}</select>
+<label for="coD">${t.addr}</label><input id="coD" autocomplete="street-address" placeholder="${t.addrPh}" value="${esc(sv.addr)}">
+<label for="coT">${t.date}</label><input id="coT" type="date" min="${min}">
+<label>${t.slot}</label>${chips('slot',t.slots,1)}<label>${t.pay}</label>${chips('pay',t.pays,0)}
+<p class="err" id="coE"></p><div class="acts"><button type="button" class="no" id="coX">${t.no}</button><button type="submit" class="go">${t.go}</button></div>`;
+box.dir=lg()==='en'?'ltr':'rtl';box.classList.add('on');setTimeout(()=>document.getElementById(sv.name?'coT':'coN').focus(),50)}
+const close=()=>box.classList.remove('on');
+document.addEventListener('click',e=>{if(e.target.id==='coX'||e.target===box){close();return}const a=e.target.closest('a[href^="'+WAP+'"]');if(!a||a.classList.contains('off'))return;e.preventDefault();e.stopPropagation();pending=decodeURIComponent(a.href.slice(WAP.length));open()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const num=s=>{s=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');return s};
+f.addEventListener('submit',e=>{e.preventDefault();const t=T[lg()],v=id=>document.getElementById(id).value.trim();
+const name=v('coN'),phone=num(v('coP')),area=v('coA'),addr=v('coD'),date=v('coT'),slot=(f.querySelector('input[name=slot]:checked')||{}).value||'',pay=(f.querySelector('input[name=pay]:checked')||{}).value||'';
+const er=document.getElementById('coE');if(!name||!phone||!addr||!date){er.textContent=t.need;return}if(!/^01\d{9}$/.test(phone)){er.textContent=t.badPhone;return}
+try{localStorage.setItem('zadCust',JSON.stringify({name,phone,area,addr}))}catch(x){}
+const address=area+' · '+addr,when=date+' · '+slot,k=t.k;
+const msg=pending.replace(/\n(Date|التاريخ): ?$/,'')+`\n\n${t.blk}:\n${k[0]}: ${name}\n${k[1]}: ${phone}\n${k[2]}: ${address}\n${k[3]}: ${when}\n${k[4]}: ${pay}`;
+const m=pending.match(/(?:الإجمالي|Total): *([\d,]+)/)||pending.match(/(?:الإجمالي المتوقع|Estimated total|السعر المتوقع|Estimated price): *([\d,]+)/);
+if(ORDERS_URL){try{fetch(ORDERS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,phone,address,date,slot,pay,total:m?+m[1].replace(/,/g,''):0,items:pending,lang:lg()})})}catch(x){}}
+const w=window.open(WAP+encodeURIComponent(msg),'_blank','noopener');if(!w)location.href=WAP+encodeURIComponent(msg);close()});
+})();
+</script>
+
 </body>
 </html>
